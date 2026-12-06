@@ -12,6 +12,7 @@ import fr.vmz.jhipster.petclinic.web.rest.vm.ManagedUserVM;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
+import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -214,7 +215,7 @@ public class AccountResource {
         return (
             StringUtils.isEmpty(password) ||
             password.length() < ManagedUserVM.PASSWORD_MIN_LENGTH ||
-            password.length() > ManagedUserVM.PASSWORD_MAX_LENGTH
+            password.getBytes(StandardCharsets.UTF_8).length > ManagedUserVM.PASSWORD_MAX_LENGTH
         );
     }
 }
